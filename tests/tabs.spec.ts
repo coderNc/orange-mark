@@ -1,0 +1,78 @@
+import { test, expect } from '@playwright/test'
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.cm-content')).toBeVisible()
+})
+test('右键操作指定标签，批量关闭保留固定项', async ({ page }) => {
+  const tabs = page.getByRole('tab')
+  const menu = (name: string) => page.getByRole('menuitem', { name, exact: true })
+  const title = await tabs.nth(2).innerText()
+  await tabs.nth(2).click({ button: 'right' })
+  await expect(menu('从磁盘重新加载')).toHaveAttribute('data-disabled', '')
+  await menu('固定标签页').click()
+  await expect(tabs.first()).toContainText(title)
+  await tabs.nth(1).click({ button: 'right' })
+  await menu('关闭右侧').click()
+  await expect(tabs).toHaveCount(2)
+  await tabs.nth(1).click({ button: 'right' })
+  await menu('关闭全部').click()
+  await expect(tabs).toHaveCount(1)
+  await expect(tabs.first()).toContainText(title)
+  await tabs.first().click({ button: 'right' })
+  await menu('取消固定标签页').click()
+  await page.keyboard.press('Alt+w')
+  await expect(tabs).toHaveCount(0)
+})
+test('四向拆分同步与独立文档编辑', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const tabs = page.getByRole('tab')
+  for (const [label, dir] of [
+    ['左', 'left'],
+    ['上', 'up'],
+    ['下', 'down'],
+    ['右', 'right'],
+  ]) {
+    await tabs.first().click({ button: 'right' })
+    await page.getByRole('menuitem', { name: '向' + label + '拆分' }).click()
+    await expect(page.locator('.divide-' + dir)).toBeVisible()
+  }
+  const side = page.locator('.split-source .cm-content'),
+    main = page.locator('.sheets .cm-content')
+  await side.click()
+  await page.keyboard.press('Control+Home')
+  await page.keyboard.insertText('双向测试')
+  await expect(main).toContainText('双向测试')
+  await page.keyboard.press('Control+z')
+  await expect(side).not.toContainText('双向测试')
+  await main.click()
+  await page.keyboard.press('Control+Home')
+  await page.keyboard.insertText('原稿')
+  await expect(side).toContainText('原稿')
+  await tabs.nth(1).click()
+  await side.click()
+  await page.keyboard.press('Control+Home')
+  await page.keyboard.insertText('对照')
+  await expect(main).not.toContainText('对照')
+  await tabs.first().click()
+  await expect(main).toContainText('对照原稿')
+  await page.getByTitle('关闭拆分', { exact: true }).click()
+  await expect(side).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+test('深色窄窗口菜单可见，批量关闭后仍可恢复未保存正文', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.setViewportSize({ width: 820, height: 550 })
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  const tabs = page.getByRole('tab')
+  const title = await tabs.first().innerText()
+  await page.locator('.cm-content').click()
+  await page.keyboard.press('Control+Home')
+  await page.keyboard.insertText('尚未保存')
+  await tabs.nth(2).click({ button: 'right' })
+  await expect(page.getByRole('menuitem', { name: '移动到新窗口' })).toBeInViewport({ ratio: 1 })
+  await page.getByRole('menuitem', { name: '关闭左侧' }).click()
+  await expect(tabs).toHaveCount(1)
+  await page.locator('.left-panel .file').filter({ hasText: title.trim() }).first().click()
+  await expect(page.locator('.cm-content')).toContainText('尚未保存')
+})

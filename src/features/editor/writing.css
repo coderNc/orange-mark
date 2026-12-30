@@ -1,0 +1,53 @@
+.format-bar {
+  position: fixed;
+  display: flex;
+  gap: 2px;
+  z-index: 30;
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.format-bar .icon {
+  width: 30px;
+  height: 29px;
+}
+.format-bar button:enabled:hover {
+  color: var(--accent);
+  background: var(--tint);
+}
+.sheets .cm-editor,
+.sheets .preview {
+  background: var(--writing-paper);
+}
+.sheets.live .cm-scroller,
+.sheets .preview {
+  font-family: var(--writing-font);
+}
+.live-grid {
+  overflow: auto;
+  padding: 10px 15px;
+  white-space: normal;
+}
+.live-grid table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.live-grid :is(th, td) {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  min-width: 55px;
+}
+.live-grid th {
+  background: var(--side);
+}
+:is(.live-grid, .sheets .preview) :is(td, th):hover {
+  background: var(--tint);
+  cursor: text;
+}
+@media (max-width: 940px) {
+  footer .reading + span {
+    display: none;
+  }
+}

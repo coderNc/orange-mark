@@ -1,0 +1,71 @@
+.cm-line.live-rule {
+  color: transparent;
+  background: linear-gradient(var(--line), var(--line)) center/100% 1px no-repeat;
+}
+.preview .katex-display {
+  display: block;
+  overflow: auto;
+  padding: 6px 0;
+}
+.preview pre {
+  margin: 16px 0;
+  padding: 0;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.preview pre code:not([hidden]) {
+  display: block;
+  overflow: auto;
+  padding: 14px;
+  background: transparent;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+.dark .preview pre code span {
+  color: var(--dark-token) !important;
+}
+.preview .snippet {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+.preview .snippet span {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.preview .snippet,
+.preview caption {
+  font:
+    12px/1.6 'Segoe UI',
+    sans-serif;
+  color: var(--sub);
+}
+.preview caption {
+  text-align: right;
+  padding-bottom: 4px;
+}
+.preview table {
+  margin: 12px 0;
+  width: 100%;
+}
+.preview th {
+  background: var(--side);
+}
+.preview :is(.snippet, caption) button {
+  padding: 2px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.preview :is(.snippet, caption) button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.preview .diagram {
+  margin: 0;
+  background: white;
+  padding: 12px;
+}

@@ -1,0 +1,27 @@
+[package]
+name = "orange-mark"
+version = "0.10.0"
+description = "OrangeMark local Markdown workspace"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["OrangeMark contributors"]
+repository = "https://github.com/coderNc/orange-mark"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "json"] }
+tokio = {version="1", features= ["sync", "macros"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_UI_Controls_Dialogs", "Win32_Storage_FileSystem", "Win32_Security_Credentials"] }
+windows = { version = "0.62", features = ["Win32_System_Com", "Win32_UI_Shell", "Win32_UI_Shell_Common"] }
+
+[profile.release]
+strip = true
+lto = "thin"

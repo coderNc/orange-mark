@@ -1,0 +1,50 @@
+@media screen {
+  .print-sheet {
+    position: fixed;
+    left: -10000px;
+    top: 0;
+    width: 760px;
+    pointer-events: none;
+  }
+}
+@media print {
+  body:has(.print-sheet) > :not(.print-sheet) {
+    display: none !important;
+  }
+  html:has(.print-sheet),
+  body:has(.print-sheet) {
+    height: auto !important;
+    overflow: visible !important;
+    display: block;
+    background: white;
+    color: black;
+  }
+  .print-sheet.preview {
+    --body: #242322;
+    --ink: #242322;
+    --hover: #f4f3f2;
+    --side: #faf9f7;
+    --line: #ddd;
+    --accent: #b84b00;
+    --sub: #625b56;
+    --fs: 11pt;
+    --lh: 1.7;
+    color-scheme: light;
+    padding: 0;
+    display: block;
+    overflow: visible;
+  }
+  .print-sheet :is(h1, h2, h3) {
+    break-after: avoid;
+  }
+  .print-sheet :is(img, tr) {
+    break-inside: avoid;
+  }
+  .print-sheet.preview pre code:not([hidden]) {
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+  .dark .print-sheet.preview pre code span {
+    color: #242322 !important;
+  }
+}

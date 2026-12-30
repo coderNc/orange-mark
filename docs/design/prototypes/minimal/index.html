@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屿写 · 极简编辑器交互稿</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="toolbar">
+    <div class="brand"><svg viewBox="0 0 32 32" width="31" height="31" fill="currentColor" aria-hidden="true"><path d="M1 20 12 6q2-2.8 4 0l5 7 2-2q1.3-1.5 2.5.3L31 20Q24 22 16 20T1 20"/><path d="M5 24q5-2 11-.5t11-.5m-17 4q3-.6 6 .2t6 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span>屿写</span></div>
+    <i></i>
+    <button id="left" data-i="panel-left" aria-controls="nav" aria-keyshortcuts="Alt+1"></button>
+    <button id="outline" data-i="outline" aria-controls="toc" aria-keyshortcuts="Alt+2"></button>
+  </div>
+  <div class="modes" role="group" aria-label="编辑模式">
+    <button data-mode="source" data-i="code" title="源码"><span>源码</span></button>
+    <button data-mode="split" data-i="split" title="分栏预览"><span>分栏预览</span></button>
+    <button data-mode="write" data-i="write" title="所见即所得"><span>所见即所得</span></button>
+  </div>
+  <div class="toolbar right">
+    <button id="find" data-i="find" title="文内查找  Ctrl+F" aria-controls="search"></button>
+    <button id="focus" data-i="focus" aria-keyshortcuts="F8"></button>
+    <button id="settings" data-i="settings" title="设置"></button>
+    <button id="more" data-i="more" title="更多操作" aria-controls="menu"></button>
+    <i></i>
+    <button id="right" data-i="panel-right" aria-controls="ai" aria-keyshortcuts="Alt+3"></button>
+  </div>
+</header>
+<main>
+  <aside id="nav">
+    <section id="files">
+      <div class="bar"><b>本地文件</b><button id="new" data-i="addfile" title="新建临时文档"></button><button id="open" data-i="folder" title="打开本地 Markdown 副本  Ctrl+O"></button></div>
+      <input hidden type="file" id="upload" accept=".md,.markdown,.txt" multiple>
+      <button id="folder" aria-expanded="true" data-i="down"><span data-i="folder"></span>我的笔记</button>
+      <div id="tree"></div>
+    </section>
+    <section id="toc">
+      <div class="bar"><b>文档大纲</b><button id="showFiles" data-i="folder" title="同时显示文件列表"></button><button id="hideToc" data-i="down" title="收起大纲  Alt+2"></button></div>
+      <div id="heads"></div>
+    </section>
+  </aside>
+  <div id="center">
+    <div id="tabbar">
+      <div id="tabs" role="tablist" aria-label="已打开的文档"></div>
+      <button id="addTab" data-i="plus" title="新建标签页"></button>
+      <button id="tabList" data-i="down" title="所有标签页" aria-expanded="false" aria-controls="openTabs"></button>
+      <div id="openTabs" hidden></div>
+    </div>
+    <div id="empty" hidden>
+      <span data-i="file"></span><b>没有打开的文档</b>
+      <button id="reopen" data-i="undo">重新打开上一份文档</button>
+      <button id="emptyNew" data-i="addfile">新建文档</button>
+      <button id="emptyOpen" data-i="folder">打开本地文件</button>
+    </div>
+    <form id="search" hidden>
+      <span data-i="find"></span><input id="query" autocomplete="off" placeholder="在文档中查找" aria-label="查找文字"><small id="matches"></small>
+      <button type="button" id="prev" data-i="down" title="上一处  Shift+Enter"></button>
+      <button data-i="down" title="下一处  Enter"></button>
+      <button id="closeSearch" type="button" data-i="close" title="关闭  Esc"></button>
+    </form>
+    <div id="sheets" role="tabpanel">
+      <section id="source">
+        <div class="bar"><span data-i="code"></span>Markdown</div>
+        <div id="codebox">
+          <div id="nums" aria-hidden="true"></div>
+          <div id="mirror" aria-hidden="true"></div>
+          <textarea id="text" aria-label="Markdown 源码" spellcheck="false" wrap="off"></textarea>
+        </div>
+      </section>
+      <section id="preview">
+        <div class="bar"><span data-i="eye"></span>实时预览<button id="sync" data-i="sync"></button></div>
+        <article id="paper"><div id="doc"></div></article>
+      </section>
+    </div>
+  </div>
+  <aside id="ai">
+    <div class="bar"><strong data-i="spark">AI 助手</strong><small>演示</small><button id="reset" data-i="plus" title="新对话"></button></div>
+    <div id="chat" aria-live="polite"></div>
+    <div id="composer">
+      <button id="context" data-i="file" title="切换当前文档与选区"></button>
+      <textarea id="ask" aria-label="询问 AI" placeholder="询问 AI，或输入修改要求…" rows="2"></textarea>
+      <div class="actions"><button id="polish">润色</button><button id="brief">摘要</button><button id="send" data-i="send" title="发送演示请求  Enter"></button></div>
+    </div>
+  </aside>
+</main>
+<footer>
+  <span data-i="file" id="state">本地示例</span><span id="modeLabel"></span>
+  <span id="position"></span><span id="words"></span><span>UTF-8</span>
+  <button id="keys" data-i="keyboard" title="键盘快捷键"></button>
+</footer>
+<div id="menu" hidden>
+  <button data-i="folder" id="openFile">打开文件副本<kbd>Ctrl O</kbd></button>
+  <button data-i="download" id="save">下载 Markdown<kbd>Ctrl S</kbd></button>
+  <hr>
+  <button data-i="moon" id="theme">深色外观</button>
+  <button data-i="keyboard" id="shortcuts">键盘快捷键</button>
+</div>
+<dialog id="help">
+  <div class="bar"><b>键盘快捷键</b><button id="exit" data-i="close" title="关闭"></button></div>
+  <p>左侧文件栏<kbd>Alt + 1</kbd></p><p>文档大纲<kbd>Alt + 2</kbd></p><p>右侧 AI 栏<kbd>Alt + 3</kbd></p><p>专注模式<kbd>F8</kbd></p><p>查找<kbd>Ctrl + F</kbd></p><p>打开本地副本<kbd>Ctrl + O</kbd></p><p>下载文档<kbd>Ctrl + S</kbd></p>
+  <p>切换标签页<kbd>Alt + [ / ]</kbd></p>
+  <small>拖动标签可排序，中键可关闭。关闭后可从文件列表重新打开。离线交互稿的 AI 回复为本地演示，文本改动仅保留到刷新前。下载可保存 Markdown 文本，图片仍按相对路径引用。</small>
+</dialog>
+<div id="tip" role="tooltip" hidden></div><div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

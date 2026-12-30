@@ -1,0 +1,233 @@
+.library {
+  padding: 0 8px 6px;
+  font-size: 13px;
+}
+.tree-root,
+.tree-row,
+.library-search,
+.external {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tree-root {
+  height: 34px;
+  padding: 0 3px 0 8px;
+  font-weight: 600;
+}
+.tree-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  flex: 1;
+  gap: 7px;
+  height: 100%;
+  text-align: left;
+}
+.library .tree-label:hover {
+  background: transparent;
+}
+.tree-label span,
+.hit b,
+.hit span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree-label svg:first-child {
+  width: 13px;
+}
+.tree-row {
+  height: 32px;
+  margin: 2px 0;
+  border-radius: 6px;
+  color: var(--body);
+  padding-right: 4px;
+}
+.tree-row:hover,
+.tree-row:focus-within {
+  background: var(--hover);
+}
+.tree-row.chosen {
+  color: var(--accent);
+  background: var(--tint);
+}
+.tree-row .doc {
+  padding-left: 20px;
+}
+.library .icon {
+  width: 23px;
+  height: 24px;
+  border-radius: 5px;
+}
+.library svg {
+  width: 15px;
+  height: 15px;
+}
+.tree-row .more {
+  opacity: 0;
+}
+.tree-row:is(:hover, :focus-within) .more,
+.tree-row .more[data-state='open'] {
+  opacity: 1;
+}
+.tree-row .mark {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.tree-row.bin {
+  font-size: 12px;
+  color: var(--sub);
+  padding-left: 10px;
+  gap: 7px;
+}
+.tree-hint {
+  color: var(--sub);
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.library-search {
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 7px;
+  margin: 5px 1px 1px;
+  padding: 4px 5px 4px 9px;
+  color: var(--sub);
+}
+.library-search:focus-within {
+  border-color: var(--brand);
+}
+.library-search input {
+  width: 100%;
+  min-width: 0;
+  outline: 0;
+  padding: 0 3px;
+  color: var(--ink);
+}
+.library .hit {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 6px;
+  display: block;
+  text-align: left;
+}
+.hit b,
+.hit span {
+  display: block;
+}
+.hit b {
+  font-weight: 500;
+}
+.hit span {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 3px;
+}
+.external {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--tint);
+  padding: 6px;
+  font-size: 12px;
+}
+.external button {
+  color: var(--accent);
+  font-weight: 600;
+}
+.palette.file-dialog {
+  padding: 22px;
+  max-height: 78vh;
+  overflow: auto;
+}
+.file-dialog h2 {
+  font-weight: 600;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  padding-right: 26px;
+}
+.file-dialog > p {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 10px 0 16px;
+  overflow-wrap: anywhere;
+}
+.file-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.file-dialog :is(input, select) {
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 0;
+  flex: 1;
+  outline-color: var(--brand);
+}
+.revisions {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.revisions > div,
+.revisions pre {
+  height: 38vh;
+  overflow: auto;
+  padding: 7px;
+}
+.revisions > div {
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+.revisions button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  padding: 7px;
+  border-radius: 6px;
+}
+.revisions small {
+  display: block;
+  margin-top: 2px;
+  color: var(--sub);
+}
+.revisions pre {
+  font:
+    14px/1.75 Consolas,
+    'Microsoft YaHei',
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  padding: 15px;
+}
+.file-dialog .results button.recent-item {
+  height: auto;
+  padding: 7px 10px;
+  display: block;
+}
+.recent-item b,
+.recent-item small {
+  display: block;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent-item small {
+  color: var(--sub);
+}
